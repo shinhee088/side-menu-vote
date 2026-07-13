@@ -1437,27 +1437,27 @@ function ParticipantPage() {
               alt="업로드한 꿀조합 사진"
             />
           )}
-        </div>
-        <div className="card">
-          {resultsRevealed ? (
-            <button type="button" onClick={() => setViewResults(true)}>
-              오늘의 1등 결과 보기
-            </button>
-          ) : (
-            <>
-              <p>
-                운영진이 최종 결과를 공개하면 오늘의 1등 꿀조합을 확인할 수
-                있어요.
-              </p>
-              <button
-                type="button"
-                className="secondary-button"
-                onClick={handleCheckResults}
-              >
-                결과 새로고침
+          <div className="result-hero-status">
+            {resultsRevealed ? (
+              <button type="button" onClick={() => setViewResults(true)}>
+                오늘의 1등 결과 보기
               </button>
-            </>
-          )}
+            ) : (
+              <>
+                <p>
+                  운영진이 최종 결과를 공개하면 오늘의 1등 꿀조합을 확인할 수
+                  있어요.
+                </p>
+                <button
+                  type="button"
+                  className="secondary-button"
+                  onClick={handleCheckResults}
+                >
+                  결과 새로고침
+                </button>
+              </>
+            )}
+          </div>
         </div>
       </div>
       <div className="screen-footer">
@@ -1468,13 +1468,13 @@ function ParticipantPage() {
         >
           ← 후기 수정하기
         </button>
-        {resultsRevealed ? (
-          <button type="button" onClick={() => setViewResults(true)}>
-            결과 보기 →
-          </button>
-        ) : (
-          <p className="notice">결과 공개 후 확인할 수 있어요.</p>
-        )}
+        <button
+          type="button"
+          onClick={() => setViewResults(true)}
+          disabled={!resultsRevealed}
+        >
+          결과 보기 →
+        </button>
       </div>
     </div>
   )
